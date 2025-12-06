@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ad Idea Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #111827, #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: #e5e7eb;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 900px;
+      background: #020617cc;
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      border: 1px solid rgba(148,163,184,0.3);
+      padding: 24px 24px 28px;
+      backdrop-filter: blur(18px);
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .title {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(96,165,250,0.7);
+      color: #bfdbfe;
+      background: linear-gradient(to right, #0f172a, #111827);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(55,65,81,0.9);
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    select:focus, input[type="text"]:focus, textarea:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 1px #60a5fa55;
+      background: #020617;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s, box-shadow 0.12s, background 0.15s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #2563eb, #4f46e5);
+      color: white;
+      box-shadow: 0 12px 30px rgba(37,99,235,0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(37,99,235,0.55);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #9ca3af;
+      border: 1px solid rgba(75,85,99,0.9);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15,23,42,0.8);
+    }
+
+    .results {
+      border-radius: 16px;
+      border: 1px solid rgba(55,65,81,0.9);
+      background: radial-gradient(circle at top left, #020617, #020617);
+      padding: 14px 16px 12px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .result-item {
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(55,65,81,0.9);
+    }
+
+    .result-item:last-child {
+      border-bottom: none;
+    }
+
+    .result-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+
+    .result-text {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      line-height: 1.4;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(55,65,81,0.9);
+      color: #9ca3af;
+    }
+
+    .footer {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer span {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        padding: 18px;
+      }
+      .title {
+        font-size: 1.2rem;
+      }
+      .subtitle {
+        font-size: 0.8rem;
+      }
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="app-header">
+      <div>
+        <div class="title">Ad Idea Lab</div>
+        <div class="subtitle">
+          Generate high-converting hooks & concepts for your next campaign in seconds.
+        </div>
+      </div>
+      <div class="badge">ReadyToGo • Creative Engine</div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label for="niche">Niche</label>
+        <select id="niche">
+          <option value="beauty">Beauty & Cosmetics</option>
+          <option value="fitness">Health & Fitness</option>
+          <option value="real-estate">Real Estate</option>
+          <option value="education">Online Courses</option>
+          <option value="finance">Finance & Loans</option>
+          <option value="gifts">Gifts & Lifestyle</option>
+          <option value="local">Local Services</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="goal">Campaign Goal</label>
+        <select id="goal">
+          <option value="leads">Leads</option>
+          <option value="sales">Direct Sales</option>
+          <option value="brand">Brand Awareness</option>
+          <option value="retention">Retention / Re-activation</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="platform">Platform</label>
+        <select id="platform">
+          <option value="facebook">Facebook</option>
+          <option value="instagram">Instagram</option>
+          <option value="tiktok">TikTok</option>
+          <option value="youtube">YouTube</option>
+          <option value="google">Google Display</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="tone">Tone</label>
+        <select id="tone">
+          <option value="friendly">Friendly & Human</option>
+          <option value="aggressive">Aggressive Performance</option>
+          <option value="luxury">Premium / Luxury</option>
+          <option value="funny">Funny & Playful</option>
+          <option value="emotional">Emotional Storytelling</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="extra">Extra details (optional)</label>
+    <textarea id="extra" placeholder="Example: women 25-40, big city, busy, hates wasting time on X..."></textarea>
+
+    <div class="btn-row">
+      <button class="btn-ghost" type="button" onclick="clearResults()">
+        Reset
+      </button>
+      <button class="btn-primary" type="button" onclick="generateIdeas()">
+        ⚡ Generate ideas
+      </button>
+    </div>
+
+    <div class="results" id="results">
+      <div class="result-item">
+        <div class="result-label">Tip</div>
+        <div class="result-text">
+          Pick your niche, goal, platform and tone – then hit
+          <strong>“Generate ideas”</strong> to create a ready-to-use creative concept.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>Made for performance marketers & media buyers.</div>
+      <span>v1.0 • Offline prompt generator</span>
+    </div>
+  </div>
+
+  <script>
+    const hooks = {
+      beauty: [
+        "What if glowing skin was a 5-minute ritual, not a 5-year struggle?",
+        "The difference between 'nice makeup' and 'who did your makeup?!'",
+        "Your future selfies are going to thank you for this.",
+        "Stop hiding behind filters – start loving the mirror again."
+      ],
+      fitness: [
+        "Imagine results that stick longer than your motivation usually does.",
+        "No more 'diet starts Monday' – it starts with this video.",
+        "What if 20 minutes a day was actually enough?",
+        "Strong looks different on everyone – here’s your version."
+      ],
+      "real-estate": [
+        "You’re one decision away from a different postal code.",
+        "Scroll through listings or step into your next home?",
+        "Rent keeps going up – what about your equity?",
+        "Stop paying someone else’s mortgage."
+      ],
+      education: [
+        "Your next promotion might be hiding behind this course.",
+        "Netflix can wait – your future can’t.",
+        "You don’t need more talent, you need this skill.",
+        "Learn in weeks what others took years to figure out."
+      ],
+      finance: [
+        "What if your money finally worked harder than you do?",
+        "Banks hate when people see this kind of offer.",
+        "Debt doesn’t disappear – but it can be managed smart.",
+        "Small decisions today, big numbers next year."
+      ],
+      gifts: [
+        "Warning: this gift causes 'OMG how did you know?!' reactions.",
+        "No more boring gifts – time to break the pattern.",
+        "They won’t remember the price, only how it made them feel.",
+        "Last-minute gift, first-class reaction."
+      ],
+      local: [
+        "Why go far when the best is five minutes from you?",
+        "Support local, feel the difference immediately.",
+        "Real people, real service, right next to you.",
+        "This isn’t a chain – it’s your neighborhood’s secret weapon."
+      ]
+    };
+
+    const angles = {
+      leads: [
+        "Lead with a short quiz to pre-qualify only the hottest prospects.",
+        "Use a limited-slots message to push people to leave details now.",
+        "Offer a free audit or consultation in exchange for contact info.",
+        "Highlight speed: 'leave details in 15 seconds, get value in 24 hours'."
+      ],
+      sales: [
+        "Push urgency with a countdown and very specific bonus.",
+        "Use a before/after story that ends with a clear 'Add to Cart'.",
+        "Bundle 2–3 products into a 'no-brainer' offer.",
+        "Anchor the price next to a painful alternative cost."
+      ],
+      brand: [
+        "Tell a founder story with raw, authentic B-roll footage.",
+        "Show behind-the-scenes and the people behind the brand.",
+        "Use UGC style shots with real reactions and social proof.",
+        "Position the brand as the 'friendly expert' in the niche."
+      ],
+      retention: [
+        "Talk only to existing customers and thank them by name.",
+        "Create a 'VIP only' comeback offer with a secret code.",
+        "Remind them of the first time they bought and how it felt.",
+        "Show what they’ve missed since the last purchase."
+      ]
+    };
+
+    const ctas = {
+      facebook: [
+        "Tap 'Learn More' and leave your details in 30 seconds.",
+        "Click 'Send Message' and talk to a real human today.",
+        "Hit 'Sign Up' and reserve your spot before it’s gone.",
+        "Click through, scan the page and decide in under a minute."
+      ],
+      instagram: [
+        "Tap the link in bio and claim your spot.",
+        "Swipe up / tap now and don’t think twice.",
+        "DM us the word 'START' and we’ll take it from there.",
+        "Tap now and see if you qualify in under 60 seconds."
+      ],
+      tiktok: [
+        "Pause the scroll, tap the button and answer 3 quick questions.",
+        "Hit the link and see if this fits you in 30 seconds.",
+        "Comment 'INFO' or tap the button – we’ll do the rest.",
+        "Tap now and join the people from this video."
+      ],
+      youtube: [
+        "Open the first link in the description and check if it fits you.",
+        "Click through and keep the video playing in the background.",
+        "Tap the link below and get the full breakdown.",
+        "Head to the description and start with step one."
+      ],
+      google: [
+        "Click the ad and scan the page – you’ll know in seconds.",
+        "Tap to see prices, reviews and real results.",
+        "Hit the top result and get all the details.",
+        "Click and compare us to your current solution."
+      ]
+    };
+
+    const tones = {
+      friendly: [
+        "Speak like a smart friend who really wants the viewer to win.",
+        "Use simple language, no buzzwords, and smile in the voiceover.",
+        "Keep it human: 'we get it, life is busy – that’s exactly why we built this.'"
+      ],
+      aggressive: [
+        "Be direct: call out the pain and push for immediate action.",
+        "Use sharp cuts, bold subtitles and strong social proof.",
+        "No fluff – every line should move the viewer toward the click."
+      ],
+      luxury: [
+        "Slow the pacing, highlight details and talk about feeling, not price.",
+        "Use words like 'crafted', 'tailored' and 'designed for people like you'.",
+        "Let the visuals carry status – the copy should whisper, not shout."
+      ],
+      funny: [
+        "Open with an over-the-top exaggeration of the problem.",
+        "Use pattern interrupt: something weird in the first 2 seconds.",
+        "End the joke with a serious, simple solution and CTA."
+      ],
+      emotional: [
+        "Start with a moment people deeply recognize from their own life.",
+        "Use storytelling, not selling, for the first 5–7 seconds.",
+        "End with 'this is why we built X – so this moment looks different next time.'"
+      ]
+    };
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function generateIdeas() {
+      const niche = document.getElementById("niche").value;
+      const goal = document.getElementById("goal").value;
+      const platform = document.getElementById("platform").value;
+      const tone = document.getElementById("tone").value;
+      const extra = document.getElementById("extra").value.trim();
+
+      const hook = pickRandom(hooks[niche]);
+      const angle = pickRandom(angles[goal]);
+      const cta = pickRandom(ctas[platform]);
+      const toneNote = pickRandom(tones[tone]);
+
+      const resultHtml = `
+        <div class="result-item">
+          <div class="result-label">Hook</div>
+          <div class="result-text">${hook}</div>
+          <div class="pill-row">
+            <span class="pill">Niche: ${niche}</span>
+            <span class="pill">Goal: ${goal}</span>
+            <span class="pill">Platform: ${platform}</span>
+            <span class="pill">Tone: ${tone}</span>
+          </div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Angle / Concept</div>
+          <div class="result-text">${angle}</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Tone Guideline</div>
+          <div class="result-text">${toneNote}</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Call to Action</div>
+          <div class="result-text">${cta}</div>
+        </div>
+        ${
+          extra
+            ? `<div class="result-item">
+                 <div class="result-label">Personal notes</div>
+                 <div class="result-text">${extra}</div>
+               </div>`
+            : ""
+        }
+      `;
+
+      document.getElementById("results").innerHTML = resultHtml;
+    }
+
+    function clearResults() {
+      document.getElementById("extra").value = "";
+      document.getElementById("results").innerHTML = `
+        <div class="result-item">
+          <div class="result-label">Tip</div>
+          <div class="result-text">
+            Pick your niche, goal, platform and tone – then hit
+            <strong>“Generate ideas”</strong> to create a ready-to-use creative concept.
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
